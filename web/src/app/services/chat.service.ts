@@ -8,7 +8,7 @@ import { ChatRequest, ChatResponse } from '../models/chat.model';
 })
 export class ChatService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/chat';
+  private readonly apiUrl = 'https://app-sdd-ia-1i1b.onrender.com/api/chat';
 
   enviarPergunta(pergunta: string): Observable<ChatResponse> {
     const request: ChatRequest = { pergunta };
