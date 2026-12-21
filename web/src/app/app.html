@@ -1,0 +1,76 @@
+<main class="chat">
+  <section class="chat-card" aria-labelledby="chat-title">
+    <header class="chat-header">
+      <div>
+        <p class="eyebrow">Assistente inteligente</p>
+        <h1 id="chat-title">Suporte Tecnico</h1>
+      </div>
+      <button
+        type="button"
+        class="clear-button"
+        (click)="limparHistorico()"
+        [disabled]="historico().length === 0"
+      >
+        Limpar
+      </button>
+    </header>
+
+    <div class="history" aria-live="polite">
+      @if (historico().length === 0 && !carregando()) {
+        <p class="empty-state">Digite uma pergunta sobre informatica para comecar.</p>
+      }
+
+      @for (mensagem of historico(); track $index) {
+        <article class="message-group">
+          <div class="message question">
+            <span class="message-label">Voce</span>
+            <p>{{ mensagem.pergunta }}</p>
+          </div>
+          <div class="message answer">
+            <span class="message-label">Assistente</span>
+            <p>{{ mensagem.resposta }}</p>
+          </div>
+        </article>
+      }
+
+      @if (carregando()) {
+        <div class="loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          Processando sua pergunta...
+        </div>
+      }
+    </div>
+
+    @if (mensagemErro()) {
+      <p class="error" role="alert">{{ mensagemErro() }}</p>
+    }
+
+    <form [formGroup]="formulario" (ngSubmit)="enviarPergunta()" class="chat-form">
+      <label for="pergunta">Sua pergunta</label>
+      <textarea
+        id="pergunta"
+        formControlName="pergunta"
+        maxlength="2000"
+        rows="4"
+        placeholder="Ex.: Como configurar um roteador?"
+      ></textarea>
+
+      @if (formulario.controls.pergunta.touched &&
+           formulario.controls.pergunta.hasError('required')) {
+        <p class="field-error">Digite uma pergunta.</p>
+      }
+
+      @if (formulario.controls.pergunta.hasError('maxlength')) {
+        <p class="field-error">A pergunta deve possuir no maximo 2000 caracteres.</p>
+      }
+
+      <button
+        type="submit"
+        class="send-button"
+        [disabled]="formulario.invalid || carregando()"
+      >
+        {{ carregando() ? 'Enviando...' : 'Enviar' }}
+      </button>
+    </form>
+  </section>
+</main>
